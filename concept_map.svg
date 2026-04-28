@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <style>
+    .box { fill: #fff; stroke: #b65f2a; stroke-width:2; rx:12; }
+    .title { font: 700 18px 'Manrope', sans-serif; fill: #1e1b16; }
+    .text { font: 500 14px 'Manrope', sans-serif; fill: #3f3a35; }
+    .arrow { stroke: #8f471f; stroke-width:2; fill:none; marker-end:url(#arrowhead);} 
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8f471f" />
+    </marker>
+  </defs>
+
+  <!-- Central node -->
+  <rect class="box" x="340" y="40" width="320" height="70" rx="14"/>
+  <text class="title" x="500" y="78" text-anchor="middle">Estudio de factibilidad</text>
+
+  <!-- Left column -->
+  <rect class="box" x="80" y="160" width="240" height="56" rx="12"/>
+  <text class="text" x="200" y="192" text-anchor="middle">Requerimientos</text>
+
+  <rect class="box" x="80" y="260" width="240" height="56" rx="12"/>
+  <text class="text" x="200" y="292" text-anchor="middle">Análisis técnico</text>
+
+  <rect class="box" x="80" y="360" width="240" height="56" rx="12"/>
+  <text class="text" x="200" y="392" text-anchor="middle">Análisis operativo</text>
+
+  <!-- Right column -->
+  <rect class="box" x="680" y="160" width="240" height="56" rx="12"/>
+  <text class="text" x="800" y="192" text-anchor="middle">Análisis legal</text>
+
+  <rect class="box" x="680" y="260" width="240" height="56" rx="12"/>
+  <text class="text" x="800" y="292" text-anchor="middle">Factibilidad financiera</text>
+
+  <rect class="box" x="680" y="360" width="240" height="56" rx="12"/>
+  <text class="text" x="800" y="392" text-anchor="middle">Riesgos y mitigación</text>
+
+  <!-- Bottom node -->
+  <rect class="box" x="340" y="460" width="320" height="56" rx="12"/>
+  <text class="text" x="500" y="492" text-anchor="middle">Conclusión y Recomendación</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M420 110 L200 160"/>
+  <path class="arrow" d="M580 110 L820 160"/>
+  <path class="arrow" d="M200 216 L420 200"/>
+  <path class="arrow" d="M820 216 L580 200"/>
+  <path class="arrow" d="M420 260 L420 460"/>
+  <path class="arrow" d="M580 260 L580 460"/>
+
+</svg>

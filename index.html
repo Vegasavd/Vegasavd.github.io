@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Estructura de blog moderna con widget de Pinterest integrado.">
+	<title>Blog Factibilidad</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: #f4efe6;
+			--bg-soft: #fcfaf6;
+			--surface: rgba(255, 255, 255, 0.78);
+			--surface-strong: #ffffff;
+			--text: #1e1b16;
+			--muted: #6f675c;
+			--line: rgba(30, 27, 22, 0.12);
+			--accent: #b65f2a;
+			--accent-strong: #8f471f;
+			--accent-soft: rgba(182, 95, 42, 0.12);
+			--shadow: 0 24px 60px rgba(43, 28, 18, 0.12);
+			--radius-xl: 32px;
+			--radius-lg: 24px;
+			--radius-md: 18px;
+			--radius-sm: 14px;
+			--max-width: 1180px;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Manrope", sans-serif;
+			color: var(--text);
+			background:
+				radial-gradient(circle at top left, rgba(182, 95, 42, 0.14), transparent 30%),
+				radial-gradient(circle at top right, rgba(71, 103, 129, 0.12), transparent 25%),
+				linear-gradient(180deg, #f7f1e8 0%, #f2eadf 100%);
+			min-height: 100vh;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		img {
+			max-width: 100%;
+			display: block;
+		}
+
+		.shell {
+			width: min(var(--max-width), calc(100% - 32px));
+			margin: 0 auto;
+		}
+
+		.topbar {
+			position: sticky;
+			top: 0;
+			z-index: 20;
+			backdrop-filter: blur(18px);
+			background: rgba(252, 250, 246, 0.76);
+			border-bottom: 1px solid var(--line);
+		}
+
+		.topbar__inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			padding: 18px 0;
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			font-weight: 800;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			font-size: 0.92rem;
+		}
+
+		.brand__mark {
+			width: 42px;
+			height: 42px;
+			border-radius: 14px;
+			background: linear-gradient(135deg, var(--accent), #d98a51);
+			display: grid;
+			place-items: center;
+			color: #fff;
+			box-shadow: 0 12px 24px rgba(182, 95, 42, 0.25);
+		}
+
+		.nav {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 18px;
+			color: var(--muted);
+			font-weight: 600;
+		}
+
+		.nav a:hover {
+			color: var(--accent-strong);
+		}
+
+		.hero {
+			padding: 42px 0 26px;
+		}
+
+		.hero__grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.8fr);
+			gap: 24px;
+			align-items: stretch;
+		}
+
+		.panel {
+			border: 1px solid var(--line);
+			background: var(--surface);
+			backdrop-filter: blur(20px);
+			border-radius: var(--radius-xl);
+			box-shadow: var(--shadow);
+		}
+
+		.hero__content {
+			padding: 40px;
+			display: grid;
+			gap: 22px;
+		}
+
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			width: fit-content;
+			padding: 10px 14px;
+			border-radius: 999px;
+			background: var(--accent-soft);
+			color: var(--accent-strong);
+			font-weight: 700;
+			font-size: 0.88rem;
+		}
+
+		.hero h1,
+		.section-title {
+			margin: 0;
+			font-family: "Cormorant Garamond", serif;
+			line-height: 0.95;
+			letter-spacing: -0.04em;
+		}
+
+		.hero h1 {
+			font-size: clamp(3rem, 6vw, 6.2rem);
+			max-width: 11ch;
+		}
+
+		.hero p {
+			margin: 0;
+			max-width: 60ch;
+			color: var(--muted);
+			font-size: 1.02rem;
+			line-height: 1.8;
+		}
+
+		.hero__actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 14px;
+		}
+
+		.button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			padding: 14px 20px;
+			border-radius: 999px;
+			border: 1px solid transparent;
+			font-weight: 700;
+			transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+		}
+
+		.button:hover {
+			transform: translateY(-1px);
+		}
+
+		.button--primary {
+			background: var(--text);
+			color: #fff;
+		}
+
+		.button--secondary {
+			background: transparent;
+			border-color: var(--line);
+			color: var(--text);
+		}
+
+		.hero__stats {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 12px;
+		}
+
+		.stat {
+			padding: 18px;
+			border-radius: var(--radius-md);
+			background: rgba(255, 255, 255, 0.62);
+			border: 1px solid var(--line);
+		}
+
+		.stat strong {
+			display: block;
+			font-size: 1.5rem;
+			margin-bottom: 4px;
+		}
+
+		.stat span {
+			color: var(--muted);
+			font-size: 0.92rem;
+		}
+
+		.hero__aside {
+			padding: 22px;
+			display: grid;
+			gap: 16px;
+			background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 247, 239, 0.9));
+		}
+
+		.hero__art {
+			min-height: 260px;
+			border-radius: calc(var(--radius-xl) - 8px);
+			background:
+				linear-gradient(135deg, rgba(182, 95, 42, 0.12), rgba(71, 103, 129, 0.18)),
+				url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80") center/cover;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero__art::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, transparent 35%, rgba(30, 27, 22, 0.55));
+		}
+
+		.hero__art-caption {
+			position: absolute;
+			left: 18px;
+			right: 18px;
+			bottom: 18px;
+			z-index: 1;
+			color: #fff;
+		}
+
+		.hero__art-caption strong {
+			display: block;
+			margin-bottom: 4px;
+			font-size: 1.08rem;
+		}
+
+		.section {
+			padding: 26px 0 60px;
+		}
+
+		.section__header {
+			display: flex;
+			align-items: end;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 20px;
+		}
+
+		.section-title {
+			font-size: clamp(2.1rem, 4vw, 3.6rem);
+		}
+
+		.section__header p {
+			margin: 0;
+			max-width: 54ch;
+			color: var(--muted);
+			line-height: 1.7;
+		}
+
+		.content-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.7fr);
+			gap: 24px;
+			align-items: start;
+		}
+
+		.posts {
+			display: grid;
+			gap: 18px;
+		}
+
+		.post-card {
+			padding: 18px;
+			display: grid;
+			grid-template-columns: 190px minmax(0, 1fr);
+			gap: 18px;
+			border-radius: var(--radius-lg);
+			border: 1px solid var(--line);
+			background: rgba(255, 255, 255, 0.72);
+			box-shadow: 0 16px 32px rgba(43, 28, 18, 0.06);
+		}
+
+		.post-card__image {
+			min-height: 160px;
+			border-radius: 20px;
+			background-size: cover;
+			background-position: center;
+		}
+
+		.post-card__meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			font-size: 0.86rem;
+			color: var(--muted);
+			margin-bottom: 10px;
+		}
+
+		.post-card h3 {
+			margin: 0 0 10px;
+			font-size: 1.4rem;
+			line-height: 1.2;
+		}
+
+		.post-card p {
+			margin: 0 0 16px;
+			color: var(--muted);
+			line-height: 1.7;
+		}
+
+		.tag-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.tag {
+			padding: 8px 12px;
+			border-radius: 999px;
+			background: rgba(182, 95, 42, 0.1);
+			color: var(--accent-strong);
+			font-size: 0.84rem;
+			font-weight: 700;
+		}
+
+		.sidebar {
+			display: grid;
+			gap: 18px;
+		}
+
+		.sidebar-card {
+			padding: 22px;
+			border-radius: var(--radius-lg);
+			background: rgba(255, 255, 255, 0.78);
+			border: 1px solid var(--line);
+			box-shadow: 0 16px 32px rgba(43, 28, 18, 0.06);
+		}
+
+		.sidebar-card h2,
+		.sidebar-card h3 {
+			margin: 0 0 10px;
+			font-family: "Cormorant Garamond", serif;
+			line-height: 1;
+		}
+
+		.sidebar-card h2 {
+			font-size: 2rem;
+		}
+
+		.sidebar-card p {
+			margin: 0;
+			color: var(--muted);
+			line-height: 1.7;
+		}
+
+		.list {
+			display: grid;
+			gap: 12px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.list li {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			padding-bottom: 12px;
+			border-bottom: 1px solid var(--line);
+			color: var(--text);
+			font-weight: 600;
+		}
+
+		.list li span {
+			color: var(--muted);
+			font-weight: 500;
+		}
+
+		.pinterest-box {
+			display: grid;
+			gap: 16px;
+		}
+
+		.pinterest-embed {
+			border-radius: 20px;
+			overflow: hidden;
+			background: #fff;
+			border: 1px solid var(--line);
+			padding: 12px;
+			min-height: 420px;
+		}
+
+		.newsletter {
+			display: grid;
+			gap: 12px;
+		}
+
+		.newsletter input {
+			width: 100%;
+			padding: 14px 16px;
+			border-radius: 14px;
+			border: 1px solid var(--line);
+			background: #fff;
+			font: inherit;
+		}
+
+		.footer {
+			padding: 20px 0 44px;
+			color: var(--muted);
+		}
+
+		.footer__inner {
+			padding-top: 18px;
+			border-top: 1px solid var(--line);
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+		}
+
+		@media (max-width: 960px) {
+			.hero__grid,
+			.content-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.post-card {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 720px) {
+			.topbar__inner,
+			.section__header,
+			.footer__inner {
+				flex-direction: column;
+				align-items: flex-start;
+			}
+
+			.hero__content,
+			.hero__aside,
+			.sidebar-card {
+				padding: 18px;
+			}
+
+			.hero__stats {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header class="topbar">
+		<div class="shell topbar__inner">
+			<a class="brand" href="#inicio" aria-label="Estudio de Factibilidad">
+				<span class="brand__mark">📊</span>
+				<span>Estudio de Factibilidad</span>
+			</a>
+			<nav class="nav" aria-label="Navegación principal">
+				<a href="#conceptos">Conceptos</a>
+				<a href="#pinterest">Pinterest</a>
+				<a href="#genially">Genially</a>
+				<a href="#contacto">Contacto</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="inicio">
+		<section class="hero">
+			<div class="shell hero__grid">
+				<article class="panel hero__content">
+					<span class="eyebrow">Proyecto Académico</span>
+					<h1>Estudio de Factibilidad: Guía Completa</h1>
+					<p>
+						Aprende a evaluar la viabilidad técnica, operativa, legal y financiera de un proyecto.
+						Descubre conceptos clave, métodos de estimación y el análisis de un caso real de Colombia.
+					</p>
+					<div class="hero__actions">
+						<a class="button button--primary" href="#conceptos">Explorar conceptos</a>
+						<a class="button button--secondary" href="#pinterest">Ver en Pinterest</a>
+					</div>
+					<div class="hero__stats">
+						<div class="stat">
+							<strong>5</strong>
+							<span>Secciones clave</span>
+						</div>
+						<div class="stat">
+							<strong>1</strong>
+							<span>Caso real PDF</span>
+						</div>
+						<div class="stat">
+							<strong>∞</strong>
+							<span>Aplicabilidad</span>
+						</div>
+					</div>
+				</article>
+
+				<aside class="panel hero__aside">
+					<div class="hero__art" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80');">
+						<div class="hero__art-caption">
+							<strong>Análisis estratégico</strong>
+							<span>Decide si tu proyecto es factible antes de invertir.</span>
+						</div>
+					</div>
+					<p>
+						Recursos académicos de la Universidad Industrial de Santander (Colombia) con caso real de catering empresarial.
+					</p>
+				</aside>
+			</div>
+		</section>
+
+		<section class="section" id="conceptos">
+			<div class="shell">
+				<div class="section__header">
+					<div>
+						<span class="eyebrow">Contenido Principal</span>
+						<h2 class="section-title">Pilares de la Factibilidad</h2>
+					</div>
+					<p>
+						Entender los conceptos fundamentales es el primer paso para realizar un estudio de factibilidad sólido y profesional.
+					</p>
+				</div>
+
+				<div class="content-grid">
+					<div class="posts">
+						<article class="post-card">
+							<div class="post-card__image" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80');"></div>
+							<div>
+								<div class="post-card__meta">
+									<span>Conceptos</span>
+									<span>8 min lectura</span>
+									<span>28 abril 2026</span>
+								</div>
+								<h3>Viabilidad vs Factibilidad: ¿Cuál es la diferencia?</h3>
+								<p>La viabilidad es el primer filtro; la factibilidad es el análisis profundo. Conoce cuándo aplicar cada uno y por qué ambos son esenciales.</p>
+								<div class="tag-list">
+									<span class="tag">Evaluación</span>
+									<span class="tag">Conceptos</span>
+									<span class="tag">Metodología</span>
+								</div>
+							</div>
+						</article>
+
+						<article class="post-card">
+							<div class="post-card__image" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80');"></div>
+							<div>
+								<div class="post-card__meta">
+									<span>Análisis</span>
+									<span>10 min lectura</span>
+									<span>Actualización</span>
+								</div>
+								<h3>Las 5 Dimensiones de un Estudio de Factibilidad</h3>
+								<p>Técnica, operativa, legal, financiera y ambiental. Descubre qué evalúa cada una y cómo influyen en la decisión final del proyecto.</p>
+								<div class="tag-list">
+									<span class="tag">Análisis</span>
+									<span class="tag">Dimensiones</span>
+									<span class="tag">Evaluación</span>
+								</div>
+							</div>
+						</article>
+
+						<article class="post-card">
+							<div class="post-card__image" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80');"></div>
+							<div>
+								<div class="post-card__meta">
+									<span>Estimación</span>
+									<span>6 min lectura</span>
+									<span>Métodos</span>
+								</div>
+								<h3>FPA y Puntos de Caso de Uso para Estimar Esfuerzo</h3>
+								<p>Function Point Analysis (FPA) y los puntos de caso de uso son métodos probados para dimensionar el alcance y costo de un proyecto.</p>
+								<div class="tag-list">
+									<span class="tag">FPA</span>
+									<span class="tag">Estimación</span>
+									<span class="tag">Casos de uso</span>
+								</div>
+							</div>
+						</article>
+					</div>
+
+					<aside class="sidebar">
+						<div class="sidebar-card">
+							<h2>Temas Clave</h2>
+							<ul class="list">
+								<li><span>Conceptos</span><span>3</span></li>
+								<li><span>Análisis</span><span>5</span></li>
+								<li><span>Estimación</span><span>2</span></li>
+								<li><span>Caso Real</span><span>1</span></li>
+							</ul>
+						</div>
+
+						<div class="sidebar-card pinterest-box" id="pinterest">
+							<div>
+								<span class="eyebrow">Pinterest</span>
+								<h3>Tablero del tema</h3>
+								<p>Explora el contenido visual organizado en Pinterest con conceptos, infografías y referencias sobre factibilidad.</p>
+							</div>
+							<a class="button button--primary" href="https://pin.it/7m4XaGWCU" target="_blank" rel="noreferrer noopener" style="width:100%;text-align:center;">Ver tablero en Pinterest</a>
+						</div>
+
+						<div class="sidebar-card" id="genially">
+							<div>
+								<span class="eyebrow">Genially</span>
+								<h3>Presentación interactiva</h3>
+								<p>Imagen iterativa con 3 pantallas de conceptos, cuadro comparativo y partes del estudio.</p>
+							</div>
+							<a class="button button--primary" href="https://view.genially.com/69ea4561bb8ef0fb07482bdb" target="_blank" rel="noreferrer noopener" style="width:100%;text-align:center;">Ver en Genially</a>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="estudio-factibilidad">
+			<div class="shell">
+				<div class="section__header">
+					<div>
+						<span class="eyebrow">Trabajo</span>
+						<h2 class="section-title">Estudio de factibilidad — Recursos y guía</h2>
+					</div>
+					<p>Se incluyen conceptos clave, un cuadro comparativo, las partes de un estudio de factibilidad y el análisis del PDF real que compartiste.</p>
+				</div>
+
+				<div class="content-grid">
+					<div class="posts">
+						<article class="post-card" style="grid-template-columns: 1fr;">
+							<div style="padding:18px;">
+								<h3>1) Conceptos clave</h3>
+								<ul class="list" style="margin-top:12px;">
+									<li><strong>Estudio de viabilidad:</strong> Evaluación inicial para determinar si una idea es práctica y merece inversión adicional.</li>
+									<li><strong>Estudio de factibilidad:</strong> Análisis detallado técnico, operativo, legal y financiero para decidir si ejecutar el proyecto.</li>
+									<li><strong>Factibilidad financiera - FPA y Puntos de caso de uso:</strong> FPA (Function Point Analysis) y estimación por puntos de caso de uso son métodos para estimar tamaño y esfuerzo; se usan para dimensionar costos y tiempos.</li>
+									<li><strong>Requerimientos / Requisitos:</strong> Especificaciones funcionales y no funcionales que el proyecto debe cumplir.</li>
+									<li><strong>¿Para qué se usa?</strong> Para decidir si producir o invertir en una solución tecnológica, y para planear recursos.</li>
+									<li><strong>¿Cuándo se hace?</strong> Tras la idea o propuesta inicial y antes de aprobar presupuesto y ejecución (fase pre-proyecto).</li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="post-card">
+							<div class="post-card__image" style="background-image: url('https://images.unsplash.com/photo-1559056199-641b9d8f2d8a?auto=format&fit=crop&w=900&q=80'); height:160px;"></div>
+							<div>
+								<h3>2) Cuadro comparativo</h3>
+								<table style="width:100%;border-collapse:collapse;margin-top:12px;">
+									<tr style="background:#fff;border-bottom:1px solid var(--line);">
+										<th style="text-align:left;padding:10px;border-right:1px solid var(--line);">Aspecto</th>
+										<th style="text-align:left;padding:10px;">Estudio de Factibilidad</th>
+										<th style="text-align:left;padding:10px;">Estudio de Viabilidad</th>
+									</tr>
+									<tr>
+										<td style="padding:10px;border-right:1px solid var(--line);">Alcance</td>
+										<td style="padding:10px;">Detalle técnico, operacional, financiero y legal.</td>
+										<td style="padding:10px;">Revisión general: ¿vale la pena investigar más?</td>
+									</tr>
+									<tr>
+										<td style="padding:10px;border-right:1px solid var(--line);">Profundidad</td>
+										<td style="padding:10px;">Alta — incluye estimaciones, alternativas y plan.</td>
+										<td style="padding:10px;">Baja a media — enfoque preliminar.</td>
+									</tr>
+									<tr>
+										<td style="padding:10px;border-right:1px solid var(--line);">Resultado típico</td>
+										<td style="padding:10px;">Decisión formal para ejecutar o no.</td>
+										<td style="padding:10px;">Recomendación para seguir con factibilidad.</td>
+									</tr>
+								</table>
+							</div>
+						</article>
+
+						<article class="post-card">
+							<div style="padding:18px;">
+								<h3>3) Partes típicas de un estudio de factibilidad (documento)</h3>
+								<ol style="margin-top:12px;line-height:1.6;color:var(--muted);">
+									<li>Resumen ejecutivo</li>
+									<li>Antecedentes y objetivos</li>
+									<li>Alcance y metodología</li>
+									<li>Análisis técnico (arquitectura, alternativas)</li>
+									<li>Análisis operativo y organizacional</li>
+									<li>Análisis legal y regulatorio</li>
+									<li>Análisis financiero (costos, beneficios, flujo, VAN, TIR)</li>
+									<li>Estimación de esfuerzo (FPA, puntos de caso de uso)</li>
+									<li>Riesgos y mitigaciones</li>
+									<li>Conclusiones y recomendaciones</li>
+								</ol>
+							</div>
+						</article>
+
+						<article class="post-card">
+							<div style="padding:18px;">
+								<h3>4) Ejemplo real del PDF y contraste</h3>
+								<p style="color:var(--muted);">El archivo <strong>estudio_factibilidad_PIN.pdf</strong> tiene 4 páginas y corresponde a un caso real académico sobre servicio de catering en Casabe – Yondó, Colombia. Su índice incluye: Introducción, Información General del Proyecto, Justificación, Objetivos, Marco Referencial, Estudio de Mercados, Estudio Técnico, Estudio Administrativo, Estudio Financiero, Estudio de Riesgos, Estudio Ambiental, Conclusiones y Bibliografía.</p>
+								<p style="color:var(--muted);">Comparado con la estructura estándar del punto 3, el PDF sí cubre los apartados centrales de factibilidad; además agrega <strong>Riesgos</strong>, <strong>Ambiental</strong> y <strong>Estado del arte</strong>. Como faltantes o no explícitos aparecen <strong>Resumen ejecutivo</strong>, <strong>cronograma</strong>, <strong>análisis de sensibilidad</strong> y una separación más clara de <strong>factibilidad operativa</strong> y <strong>de tiempo</strong>.</p>
+								<p><strong>Fuente local:</strong> <a href="estudio_factibilidad_PIN.pdf">estudio_factibilidad_PIN.pdf</a></p>
+							</div>
+						</article>
+
+						<article class="post-card">
+							<div style="padding:18px;">
+								<h3>5) Mapa conceptual</h3>
+								<p style="color:var(--muted);">Debajo se muestra un mapa conceptual que sintetiza el tema.</p>
+								<img src="concept_map.svg" alt="Mapa conceptual: Estudio de factibilidad" style="margin-top:12px;border-radius:12px;border:1px solid var(--line);">
+							</div>
+						</article>
+					</div>
+
+					<aside class="sidebar">
+						<div class="sidebar-card">
+							<h3>Integración con PINTEREST</h3>
+							<p style="color:var(--muted);">Tablero para revisar: <a href="https://pin.it/7m4XaGWCU" target="_blank" rel="noreferrer noopener">https://pin.it/7m4XaGWCU</a>. Ahí conviene publicar los PINs de conceptos, cuadro comparativo, partes del estudio y el PDF de ejemplo.</p>
+							<p style="color:var(--muted);">Si el PIN redirige a otro tablero, actualiza este enlace con la URL pública final para que quede fijo en el blog.</p>
+						</div>
+
+						<div class="sidebar-card">
+							<h3>Instrucciones Genially</h3>
+							<p style="color:var(--muted);">Imagen iterativa/lista para revisar: <a href="https://view.genially.com/69ea4561bb8ef0fb07482bdb" target="_blank" rel="noreferrer noopener">https://view.genially.com/69ea4561bb8ef0fb07482bdb</a>. Úsala como apoyo visual de los conceptos y el cuadro comparativo.</p>
+							<p style="color:var(--muted);">Incluye al menos 3 pantallas: conceptos, contraste factibilidad vs viabilidad y partes del estudio.</p>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="footer" id="contacto">
+		<div class="shell footer__inner">
+			<span>Blog Factibilidad</span>
+			<span>Estructura base lista para personalizar.</span>
+		</div>
+	</footer>
+
+	<script async defer src="https://assets.pinterest.com/js/pinit.js"></script>
+</body>
+</html>
